@@ -1,8 +1,8 @@
 # 🌿 AyurTrace
 
-### Blockchain-Powered Botanical Traceability Platform
+### Enterprise-Grade Blockchain & AI Traceability for Ayurvedic Herbs
 
-AyurTrace is a comprehensive, enterprise-grade supply chain traceability platform specifically engineered for Ayurvedic herbs. It enables complete provenance tracking from harvest to the consumer, combining Web3 trust, client-side Machine Learning, and real-time updates to guarantee botanical authenticity.
+AyurTrace is a state-of-the-art decentralized supply chain traceability platform specifically engineered for Ayurvedic herbs, botanicals, and traditional formulations. By combining **EVM Smart Contracts** for immutable ledgers, **TensorFlow.js** for client-side species identification, and real-time alerts via **WhatsApp integration**, AyurTrace ensures complete provenance from harvest in the fields to the end consumer.
 
 ---
 
@@ -14,45 +14,56 @@ For complete system architectures, workflow sequences, code-level integration lo
 
 ---
 
-## ✨ Features
+## 🔍 Key Challenges Solved
 
-### 1. 🔗 Real Blockchain Integration
-* **MetaMask Connect**: Full integration with MetaMask wallets for authentication and transaction signing.
-* **Ethers.js v6**: Robust connection handling to Ethereum and EVM-compatible testnets/mainnets.
-* **Immutable Logs**: Smart contracts securely record batch creation, testing phases, and status updates.
-* **Transaction Tracking**: Interactive ledger views for verifying transaction confirmations.
+Traditional Ayurvedic supply chains suffer from critical visibility gaps. AyurTrace directly solves these through technology:
+* **Botanical Adulteration**: Raw materials are often mixed with inferior species. In-browser AI models verify species identity instantly during collection.
+* **Lack of Origin Proof**: Raw materials are hard to trace to their geographical source. Geo-tagging pins exact GPS coordinates of harvest onto the blockchain ledger.
+* **Altered Lab Certificates**: Quality certificates are frequently forged. AyurTrace seals test metrics (moisture, ash content, heavy metals) immutably on-chain.
+* **Information Disconnect**: Farmers and collectors lack access to computers. A low-bandwidth WhatsApp Bot sends batch updates and QR codes directly to their mobile devices.
 
-### 2. 📊 Advanced Data Visualization
-* **Live Dashboards**: Interactive charts (Line, Bar, Pie) powered by **Recharts**.
-* **Metrics Monitoring**: Tracking processing efficiency, yield forecasting, and quality grades in real time.
-* **Geographical Distribution**: Interactive leaf-mapping (**Leaflet**) for visualizing collection locations.
+---
 
-### 3. 🧠 Embedded Client-Side AI/ML
-* **TensorFlow.js**: In-browser classification models run species verification checks on device cameras.
-* **Adulteration & Quality Prediction**: Predicts moisture and impurity indexes to grade raw ingredients.
-* **Dynamic Anomaly Detection**: Warns technicians if metrics deviate from standards or geographical zones.
+## 👥 Stakeholder & User Modules
 
-### 4. 💫 Premium Interface & Animations
-* **Framer Motion**: Smooth, micro-interactive animations, page transitions, and card hovers.
-* **Radix UI**: Fully accessible component primitives ensuring web standards.
-* **Responsive Mobile-First PWA**: Built to be fully responsive on field devices with offline-first capabilities.
+The platform is designed with specialized interfaces optimized for each actor in the supply chain:
 
-### 5. 💬 WhatsApp Business Bot
-* **Auto-Notifications**: Automatic status alerts dispatched to collectors via WhatsApp API.
-* **QR Dispatch**: Instantly generates and sends batch QR codes for scanning at transit hubs.
+### 1. 🚜 The Herb Collector (Farmer / Gatherer)
+* **Access**: Mobile Web PWA interface.
+* **Core Tasks**: Initiates a batch, geotags the collection location, specifies weights, and takes herb photographs.
+* **AI Assistance**: Runs local TensorFlow.js inference to confirm species identity.
+* **Receipt**: Automatically receives a WhatsApp message with the transaction confirmation and a unique batch QR code.
+
+### 2. 🏭 The Processor (Drying & Processing Centers)
+* **Access**: Warehouse desktop or tablet view.
+* **Core Tasks**: Scans batch QR codes to log arrival, inputs processing status (e.g., drying method, grinding parameter, storage temperature).
+* **Provenance**: Updates the tracking timeline on-chain.
+
+### 3. 🧪 The Lab Technician (Quality Assurance)
+* **Access**: Secure laboratory dashboard.
+* **Core Tasks**: Inspects batch samples and uploads laboratory assays (e.g., active compound percentage, heavy metals pass/fail status, pesticide residue, DNA authentication).
+* **Blockchain Seal**: Signs the chemical profile cryptographically.
+
+### 4. 📈 The Admin / Supervisor
+* **Access**: Multi-pane analytics dashboard.
+* **Core Tasks**: Monitors system metrics (yield forecasting, collection heatmaps, quality statistics) and manages Role-Based Access Control (RBAC).
+
+### 5. 🛍️ The Consumer
+* **Access**: Public verification portal (no login or wallet required).
+* **Core Tasks**: Scans the QR code on retail packaging to view the complete interactive timeline from field to shelf, including lab passing status and transaction receipts.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-| :--- | :--- |
-| **Core Frontend** | Next.js 14 (App Router), TypeScript, React 18 |
-| **Styling** | Tailwind CSS, Framer Motion, Radix UI |
-| **Web3** | Ethers.js v6, MetaMask API, Solidity |
-| **AI/ML** | TensorFlow.js |
-| **Database/WS** | Socket.io-client, React Query, Zustand |
-| **Services** | Meta Graph API (WhatsApp Bot) |
+| Layer | Component | Description |
+| :--- | :--- | :--- |
+| **Frontend Frame** | Next.js 14 & React 18 | App Router architecture, TypeScript static typing. |
+| **Styling & Motion** | Tailwind CSS & Framer Motion | Modern dark-themed dashboard, smooth micro-interactions, responsive screens. |
+| **Decentralized Ledger** | Ethers.js v6 & MetaMask | Integrates MetaMask to handle wallet signatures and write records to smart contracts. |
+| **Machine Learning** | TensorFlow.js | Client-side image classification and grading running directly in the browser. |
+| **Real-time Engine** | Socket.io-client & Zustand | Live tracking of batch state changes and global state management. |
+| **External Service** | Meta Business Cloud API | Dispatches automated notifications and QR codes over WhatsApp. |
 
 ---
 
@@ -61,23 +72,24 @@ For complete system architectures, workflow sequences, code-level integration lo
 ```
 ayurtrace/
 ├── app/                    # Next.js App Router pages
+│   ├── auth/              # Authentication & JWT handler
 │   ├── collect/           # Collection page with camera integration
 │   ├── dashboard/         # Real-time dashboard
 │   ├── process/           # Processing workflow
 │   ├── track/             # Batch tracking with QR scanner
 │   └── qr-portal/         # QR code generation
 ├── components/            # Reusable UI components
-│   ├── analytics/         # Predictive analytics components
+│   ├── analytics/         # Predictive analytics charts (Recharts)
 │   ├── animations/        # Framer Motion components
-│   ├── camera/            # Camera capture components
-│   ├── dashboard/         # Dashboard-specific components
-│   ├── qr/                # QR scanner components
-│   └── ui/                # Base UI components
+│   ├── camera/            # WebRTC Camera capture components
+│   ├── dashboard/         # Dashboard panels
+│   ├── qr/                # QR scanner components (react-qr-scanner)
+│   └── ui/                # shadcn/ui components (Radix primitives)
 ├── lib/                   # Utility libraries & services
 │   ├── ai-service.ts      # TensorFlow.js and ML predictions
 │   ├── auth.tsx           # Authentication & RBAC contexts
 │   ├── blockchain.ts      # Blockchain interface with Ethers.js
-│   ├── i18n.ts            # Localisation configuration
+│   ├── i18n.ts            # Localisation configuration (i18next)
 │   └── whatsapp-bot.ts    # WhatsApp message integrations
 └── public/                # Static assets & pre-trained ML models
 ```
@@ -89,14 +101,14 @@ ayurtrace/
 ### Prerequisites
 * **Node.js** v18+
 * **npm** or **pnpm**
-* A MetaMask wallet extension installed in your web browser.
+* MetaMask wallet extension installed in your web browser.
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/daksh777f/Ayur-Trace.git
-   cd Ayur-Trace
+   git clone https://github.com/Madzzzz1106/AyurvedTrace.git
+   cd AyurvedTrace
    ```
 
 2. **Install dependencies**
@@ -141,9 +153,3 @@ vercel deploy
 docker build -t ayurtrace .
 docker run -p 3000:3000 ayurtrace
 ```
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the `LICENSE` file for details.
